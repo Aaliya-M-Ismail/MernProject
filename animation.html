@@ -1,0 +1,52 @@
+<html>
+<head>
+    <meta name = "viewport" content = "width=device-width, initial-scale=1">
+    <title>Flying image animation</title>
+    <style>
+        body {
+            text-align: center;
+            margin-top: 50px;
+        }
+        #container {
+            width: 100%;
+            height: 800px;
+            position: relative;
+            border: 2px solid black;
+            overflow: hidden;
+        }
+        #animatedImage {
+            width: 100px;
+            position: absolute;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <h2>Flying Image Animation</h2>
+    <div id="container">
+        <img id="animatedImage" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY_SjXxHugoKG8ET7OMwjVdM79to8kwNPOTQ&s" alt="Flying Image">
+    </div>
+    <script>
+       let img = document.getElementById('animatedImage');
+       let position = 0;
+       let speed= 5;
+       let angle = 0;
+       let amplitude = 100;
+       let frequency = 0.05;
+
+       function moveImage() {
+           position += speed;
+
+           if (position > window.innerWidth) {
+               position = -img.width; // Reset to start from left
+           }
+           angle += frequency;
+           let verticalOffset = Math.sin(angle) * amplitude;
+           img.style.left = position + 'px';
+           img.style.top = (400 + verticalOffset) + 'px'; // Center vertically with offset
+           requestAnimationFrame(moveImage);
+       }
+       moveImage();
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/*variables*/
+:root{
+    --primary-color: #bed1c2;
+    --secondary-color: #2e9acc;
+    --font-main: 'Arial, sans-serif';
+}
+
+/*general styles*/
+body{
+    font-family: var(--font-main);
+    font-size: 1rem;/*16px = 1rem*/
+    background-color: var(--primary-color);
+    color: rgb(3, 11, 13);
+    margin: 0;
+    padding: 0;
+}
+
+h1{
+    color: rgb(102, 17, 205);
+    font-size: 24px;
+}
+
+p{
+    color: rgba(3, 3, 1, 0.726);
+    font-size: 16px;
+}
+
+/*Box model- cards in web pages*/
+.card{
+    background: rgb(229, 242, 222);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(112, 40, 40, 0.1);
+    padding: 20px;
+    margin: 15px;
+}
+
+/*flexbox-1Dimension eg:- navigation bar , side bar*/
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/*grid layout- 2Dimension box*/
+.grid_layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+/*Buttons- login button , sign in , submit etc*/
+.button {
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    color: rgb(56, 128, 121);
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+button:hover {
+    background-color: rgb(128, 0, 255);
+}
+
+/*psuedo class- link or anchor tag hover process*/
+a:hover{
+    color: var(--secondary-color);
+}
+input:focus{
+    border-color: var(--secondary-color);
+}
+
+
+@media (min-width: 768px) {
+    body {
+        font-size: 1.2rem;
+    }
+    grid-layout {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
